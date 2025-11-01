@@ -2,12 +2,30 @@ import java.util.*;
 
 class Solution {
 
-    public void swap(int[] nums, int i,int j){
+   public static int[] productOfArrayExceptSelf(int[] arr){
+       int len = arr.length;
+       int[] ans = new int[len];
+
+       int leftProd=1;
+       ans[0]=1;
+       for(int i=0 ; i<len ; i++){
+           ans[i] = leftProd;
+           leftProd = leftProd*arr[i];
+       }
+       int rightProd = 1;
+       for(int i=len-1 ; i>=0 ; i--){
+           ans[i] *= rightProd;
+           rightProd*=arr[i];
+       }
+       return ans;
+   }
+
+    public static void swap(int[] nums, int i,int j){
         int temp = nums[i];
         nums[i] = nums[j];
         nums[j] = temp;
     }
-    public void reverse_array(int[] arr,int left, int right){
+    public static void reverse_array(int[] arr,int left, int right){
         while(left<right){
             int temp = arr[left];
             arr[left] = arr[right];
@@ -16,7 +34,7 @@ class Solution {
             right--;
         }
     }
-    public void nextPermutation(int[] nums) {
+    public static void nextPermutation(int[] nums) {
         //given
         int n = nums.length;
         int pivot =-1;
@@ -44,7 +62,7 @@ class Solution {
     }
 
     //complete the function od SumNumbers retruning the sum of all numbers in the array
-    public int sumNumbers(int[] nums){
+    public static int sumNumbers(int[] nums){
         int sum = 0;
         for(int i = 0; i < nums.length; i++){
             sum += nums[i];
@@ -53,12 +71,12 @@ class Solution {
     }
 
     //complete the function of Sum1stNumbers returning the sum of first n natural numbers
-    public int sum1stNumbers(int[] nums){
+    public static int sum1stNumbers(int[] nums){
         int n = nums.length;
         return (n * (n + 1)) / 2;
     }
     //complete the function of SumSquare returning the sum of squares in the array
-    public int sumSquare(int[] nums){
+    public static int sumSquare(int[] nums){
         int sum = 0;
         for(int i = 0; i < nums.length; i++){
             sum += nums[i] * nums[i];
@@ -66,11 +84,11 @@ class Solution {
         return sum;
     }
     //complete the function of Sum1stSqaure returning the sum of squares of first n natural numbers
-    public int sum1stSqaure(int[] nums){
+    public static int sum1stSqaure(int[] nums){
         int n = nums.length;
         return (n * (n + 1) * (2 * n + 1)) / 6;
     }
-    public int[] missingAndRepeating(int[] nums){
+    public static int[] missingAndRepeating(int[] nums){
         int Sum = sumNumbers(nums);
         int Sum_1stN_NaturalNumbers = sum1stNumbers(nums);
         int Sum_SquareNaturalNumbers = sumSquare(nums);
@@ -82,7 +100,7 @@ class Solution {
         return new int[]{missing, repeating};
     }
     // complete the function of fourSum returning all unique quadruplets in the array that sum up to the target
-    public List<List<Integer>> fourSum(int[] nums, int target) {
+    public static List<List<Integer>> fourSum(int[] nums, int target) {
         Arrays.sort(nums);
         List<List<Integer>> result = new ArrayList<>();
         int n = nums.length;
@@ -116,4 +134,6 @@ class Solution {
 
         return result;
     }
+
+
 }
