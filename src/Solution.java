@@ -1,6 +1,23 @@
+import java.sql.Array;
 import java.util.*;
 
 class Solution {
+
+   public static List<List<Integer>> findIntervals(List<List<Integer>> intervals){
+       //[[1, 3], [2, 6], [8, 10], [15, 18]]
+       int len = intervals.size();
+       List<List<Integer>> ans = new ArrayList<>();
+        Collections.sort(intervals,(a,b) -> a.get(0)-b.get(0));
+       for(int i=0 ; i<len-1 ; i++){
+            if(intervals.get(i).get(1) > intervals.get(i+1).get(0)){
+
+            }
+       }
+
+
+
+       return ans;
+   }
 
    public static int[] productOfArrayExceptSelf(int[] arr){
        int len = arr.length;
