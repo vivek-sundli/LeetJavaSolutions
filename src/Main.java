@@ -1,100 +1,41 @@
-import java.util.ArrayList;
-import java.util.List;
+public class Main{
 
-public class Main {
+    public static ListNode deleteNthFromLast(ListNode head,int n){
+        ListNode fast = head;
+        ListNode slow = head;
 
-    /**
-     * Parses a CSV string into a list of string arrays.
-     * This parser correctly handles quoted fields, commas within quoted fields,
-     * and escaped double-quotes ("").
-     *
-     * @param csvData The raw CSV data as a single string.
-     * @return A list where each element is a String[] representing a record (line).
-     */
-    public static List<String[]> parseCSV(String csvData) {
-        List<String[]> records = new ArrayList<>();
-
-        // 1. FIX: Split lines using a regex that handles both \n and \r\n (Windows)
-        String[] lines = csvData.split("\\r?\\n");
-
-        for (String line : lines) {
-            if (line.trim().isEmpty()) {
-                continue; // Skip empty lines
-            }
-            records.add(parseCsvLine(line));
+        for(int i=0 ; i<n ; i++){
+            if(fast == null) return head;
+            fast = fast.next;
         }
-
-        return records;
+        if (fast == null) {
+            return head.next;
+        }
+        while(fast.next != null){
+            slow = slow.next;
+            fast = fast.next;
+        }
+        slow.next = slow.next.next;
+        return head;
     }
-
-    /**
-     * A state-machine parser for a single CSV line.
-     */
-    private static String[] parseCsvLine(String line) {
-        List<String> fields = new ArrayList<>();
-        StringBuilder currentField = new StringBuilder();
-        boolean inQuotes = false;
-
-        for (int i = 0; i < line.length(); i++) {
-            char c = line.charAt(i);
-
-            if (inQuotes) {
-                // We are inside a quoted field
-                if (c == '"') {
-                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                        // This is an escaped quote (""), treat it as a single "
-                        currentField.append('"');
-                        i++; // Skip the next quote
-                    } else {
-                        // This is the closing quote
-                        inQuotes = false;
-                    }
-                } else {
-                    // A normal character inside quotes
-                    currentField.append(c);
-                }
-            } else {
-                // We are outside a quoted field
-                if (c == '"') {
-                    // This is the opening quote
-                    inQuotes = true;
-                } else if (c == ',') {
-                    // This is the field separator
-                    fields.add(currentField.toString());
-                    currentField.setLength(0); // Reset for the next field
-                } else {
-                    // A normal character (handles untrimmed spaces too)
-                    currentField.append(c);
-                }
-            }
+    public static void displayList(ListNode head){
+        while (head != null){
+            System.out.print(head.val+" -> ");
+            head = head.next;
         }
-
-        // Add the last field
-        fields.add(currentField.toString());
-
-        // The original code implicitly trimmed fields by removing all quotes.
-        // A better approach is to trim whitespace from non-quoted fields.
-        // This current parser correctly handles quotes, so we just return the array.
-        // If trimming is desired, it should be done *before* adding to the list.
-        // For simplicity, this parser assumes whitespace is part of the data
-        // unless it's handled by the `inQuotes` logic.
-
-        return fields.toArray(new String[0]);
+        System.out.printf("null");
     }
-
-    // --- Example Main Method to Test ---
-    public static void main(String[] args) {
-        String testData = "id,name,city,description\n" +
-                "1,\"Doe, John\",\"New York\",\"A \"\"cool\"\" guy\"\n" +
-                "2,\"Smith, Jane\",Chicago,\"Handles, commas, and quotes\"\n" +
-                "3,Peter,," + // Test empty field
-                "4,\"Jones, \"\"Pete\"\"\",,\"Another test\"";
-
-
-        List<String[]> records = parseCSV(testData);
-
-        for (String[] record : records) {
-            System.out.println(java.util.Arrays.toString(record));
-        }
+    public static void main(String[] args){
+        ListNode n1 = new ListNode(1);
+        ListNode n2 = new ListNode(2);
+        ListNode n3 = new ListNode(3);
+        ListNode n4 = new ListNode(4);
+        ListNode n5 = new ListNode(5);
+        n1.next = n2;
+        n2.next = n3;
+        n3.next = n4;
+        n4.next = n5;
+        n1 = deleteNthFromLast(n1,2);
+        displayList(n1);
     }
 }
